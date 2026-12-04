@@ -1,0 +1,5 @@
+# Oversized source PDFs & unoptimized renders (site uses optimized WebP & extracted floor plan PNGs)
+public/assets/docs/
+public/assets/renders/
+.DS_Store
+Thumbs.db
