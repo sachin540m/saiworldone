@@ -105,13 +105,16 @@
     </header>
 
     <main>
-      <!-- 1. Bright Hero with Left Floating Project Card -->
+      <!-- 1. Bright Hero Slider with Left Floating Project Card -->
       <section id="top" class="hero">
-        <img
-          src="./public/assets/renders-opt/hero-evening.webp"
-          alt="Sai World One Nerul"
-          class="hero-bg"
-        />
+        <div id="heroSlides" class="hero-slides" aria-hidden="true">
+          <img src="./public/assets/renders-opt/hero-tower-upload.webp" alt="Sai World One Residential Tower" class="hero-bg active" />
+          <img src="./public/assets/renders-opt/hero-evening.webp" alt="Sai World One Evening View" class="hero-bg" />
+          <img src="./public/assets/renders-opt/residential-elevation.webp" alt="Altara & Velora Towers" class="hero-bg" />
+          <img src="./public/assets/renders-opt/it-twilight.webp" alt="World One Business Park" class="hero-bg" />
+          <img src="./public/assets/renders-opt/dy-patil-entire.webp" alt="Sai World One Opposite D.Y. Patil Stadium" class="hero-bg" />
+          <div id="heroDots" class="hero-dots" aria-label="Hero Slide Indicators"></div>
+        </div>
         <div class="hero-scrim"></div>
 
         <div class="container hero-float-wrap">

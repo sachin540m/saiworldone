@@ -16,6 +16,34 @@ const AMENITIES_LIST = [
   { title: 'High-Street Retail', image: './public/assets/renders-opt/high-street.webp' },
 ];
 
+// Hero Auto-Slider with Bottom Indicator Dots
+const heroSlideImgs = document.querySelectorAll('#heroSlides .hero-bg');
+const heroDotsWrap = document.getElementById('heroDots');
+let heroSlideIdx = 0;
+let heroSlideTimer = null;
+
+function renderHeroSlide(idx) {
+  heroSlideIdx = idx;
+  heroSlideImgs.forEach((img, i) => img.classList.toggle('active', i === idx));
+  heroDotsWrap.querySelectorAll('.hero-dot').forEach((dot, i) => dot.classList.toggle('active', i === idx));
+}
+
+if (heroSlideImgs.length > 0 && heroDotsWrap) {
+  heroDotsWrap.innerHTML = Array.from(heroSlideImgs)
+    .map((_, i) => `<button type="button" class="hero-dot ${i === 0 ? 'active' : ''}" aria-label="Slide ${i + 1}"></button>`)
+    .join('');
+
+  heroDotsWrap.querySelectorAll('.hero-dot').forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      renderHeroSlide(i);
+      clearInterval(heroSlideTimer);
+      heroSlideTimer = setInterval(() => renderHeroSlide((heroSlideIdx + 1) % heroSlideImgs.length), 3500);
+    });
+  });
+
+  heroSlideTimer = setInterval(() => renderHeroSlide((heroSlideIdx + 1) % heroSlideImgs.length), 3500);
+}
+
 // Mobile Menu
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
