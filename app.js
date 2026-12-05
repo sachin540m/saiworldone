@@ -1,12 +1,8 @@
 const PRICING_ITEMS = [
-  { category: 'commercial', type: 'Office Space', area: '600 SqFt', price: '₹ 1.57 Cr Onwards' },
-  { category: 'commercial', type: 'Office Space', area: '950 – 1067 SqFt', price: '₹ 2.48 Cr – 2.78 Cr Onwards' },
-  { category: 'commercial', type: 'Office Space', area: '1846 – 1937 SqFt', price: '₹ 4.80 Cr – 5.04 Cr Onwards' },
-  { category: 'commercial', type: 'Office Space', area: '1101 – 3256 SqFt', price: '₹ 2.98 Cr – 8.80 Cr Onwards' },
-  { category: 'residential', type: '2 BHK Residence', area: '840 SqFt', price: '₹ 2.29 Cr Onwards' },
-  { category: 'residential', type: '2 BHK Residence', area: '842 SqFt', price: '₹ 2.32 Cr Onwards' },
-  { category: 'residential', type: '3 BHK Residence', area: '1119 SqFt', price: '₹ 3.06 Cr Onwards' },
-  { category: 'residential', type: '3 BHK Residence', area: '1254 SqFt', price: '₹ 3.42 Cr Onwards' },
+  { category: 'commercial', type: 'Office Spaces', area: '602 SqFt - 3642 SqFt', price: '₹ 1.50 Cr Onwards*' },
+  { category: 'residential', type: '2 BHK', area: '864 SqFt', price: '₹ 2.14 Cr Onwards*' },
+  { category: 'residential', type: '3 BHK', area: '1170 SqFt', price: '₹ 2.90 Cr Onwards*' },
+  { category: 'residential', type: '3 BHK', area: '1290 SqFt', price: '₹ 3.18 Cr Onwards*' },
 ];
 
 const AMENITIES_LIST = [
@@ -142,8 +138,8 @@ function renderPricing(cat) {
           <div class="price-area">${item.area}</div>
           <div class="price-val">${item.price}</div>
           <div class="price-action">
-            <button type="button" class="btn-gold-sm" data-price-topic="Price Breakup: ${item.type} (${item.area})">
-              Price Breakup
+            <button type="button" class="btn-gold-sm" data-price-topic="Costing Details: ${item.type} (${item.area})">
+              Complete Costing Details
             </button>
           </div>
         </div>
@@ -187,7 +183,7 @@ document.getElementById('amenitiesGrid').innerHTML = AMENITIES_LIST.map(
   `
 ).join('');
 
-// Minimalist Riya Chatbot
+// Conversational Step-by-Step Riya Chatbot (Answer -> Name -> Mobile Number)
 const floatingDock = document.getElementById('floatingDock');
 const botTrigger = document.getElementById('botTrigger');
 const botDrawer = document.getElementById('botDrawer');
@@ -195,31 +191,27 @@ const botCloseBtn = document.getElementById('botCloseBtn');
 const botMessages = document.getElementById('botMessages');
 const botForm = document.getElementById('botForm');
 const botInput = document.getElementById('botInput');
-const botLeadForm = document.getElementById('botLeadForm');
-const botLeadName = document.getElementById('botLeadName');
-const botLeadPhone = document.getElementById('botLeadPhone');
 
-const chatHistory = [{ from: 'bot', text: 'Hi! I am Riya. How can I help you with Sai World One, Nerul?' }];
+const chatHistory = [{ from: 'bot', text: 'Hi! I am Riya. Select an option or ask anything about Sai World One, Nerul.' }];
 let isBotTyping = false;
+let chatStep = 'idle'; // 'idle' | 'ask_name' | 'ask_phone' | 'done'
+let leadName = '';
 
-function getBotReply(query) {
+function getAnswerForQuery(query) {
   const q = query.toLowerCase();
   if (q.includes('visit') || q.includes('book') || q.includes('call') || q.includes('brochure')) {
-    return {
-      text: 'Sure! Please enter your Name and Mobile Number below to book your site visit.',
-      askDetails: true,
-    };
+    return 'I would love to arrange a private site visit for you at Sai World One, Nerul!';
   }
   if (q.includes('2') || q.includes('3') || q.includes('bhk') || q.includes('price')) {
-    return { text: '2 BHK starts at ₹ 2.29 Cr* & 3 BHK starts at ₹ 3.06 Cr*. Tap "Book Site Visit" for full cost sheet!' };
+    return '2 BHK (864 SqFt) starts at ₹ 2.14 Cr*, 3 BHK (1170–1290 SqFt) starts at ₹ 2.90 Cr*, & Offices start at ₹ 1.50 Cr*.';
   }
   if (q.includes('location') || q.includes('airport')) {
-    return { text: 'Opposite D.Y. Patil Stadium, Nerul East — 5 mins from Nerul Stn & 15 mins from Navi Mumbai Airport.' };
+    return 'Opposite D.Y. Patil Stadium, Nerul East — 5 mins from Nerul Station & 15 mins from Navi Mumbai Airport.';
   }
   if (q.includes('amenit')) {
-    return { text: 'Infinity Pool, Clubhouse, Sports Turf, Amphitheatre, Designer Lobby & High-Street Retail.' };
+    return 'Includes Infinity Pool, Lavish Clubhouse, Sports Turf, Sunken Amphitheatre, Designer Lobby & High-Street Retail.';
   }
-  return { text: 'Ask about 2 & 3 BHK prices, location, amenities, or tap "Book Site Visit"!' };
+  return 'Sai World One offers luxury 2 & 3 BHK residences & office spaces right opposite D.Y. Patil Stadium, Nerul.';
 }
 
 function renderChat() {
@@ -233,31 +225,111 @@ function renderChat() {
   botMessages.scrollTop = botMessages.scrollHeight;
 }
 
-function sendBotMessage(text) {
-  const trimmed = text.trim();
-  if (!trimmed || isBotTyping) return;
-  const reply = getBotReply(trimmed);
-  chatHistory.push({ from: 'user', text: trimmed });
+function pushBotReply(lines, nextStep, placeholder) {
   isBotTyping = true;
   renderChat();
-
   setTimeout(() => {
     isBotTyping = false;
-    chatHistory.push({ from: 'bot', text: reply.text });
+    lines.forEach((line) => chatHistory.push({ from: 'bot', text: line }));
+    if (nextStep) chatStep = nextStep;
+    if (placeholder) botInput.placeholder = placeholder;
     renderChat();
-    if (reply.askDetails) {
-      botLeadForm.classList.remove('is-hidden-form');
-      botLeadName.focus();
-    }
-  }, 600);
+    botInput.focus();
+  }, 550);
 }
 
-botTrigger.addEventListener('click', () => {
+function handleUserInput(text, isChip = false) {
+  const trimmed = text.trim();
+  if (!trimmed || isBotTyping) return;
+
+  chatHistory.push({ from: 'user', text: trimmed });
+
+  // If user clicked a quick chip, give answer + immediately ask Name (if not yet collected)
+  if (isChip || chatStep === 'idle' || chatStep === 'done') {
+    const answer = getAnswerForQuery(trimmed);
+    if (chatStep === 'done' || hasSubmittedEnquiry) {
+      pushBotReply([answer], 'done', 'Ask Riya...');
+    } else {
+      pushBotReply([answer, 'May I know your good name?'], 'ask_name', 'Type your name...');
+    }
+    return;
+  }
+
+  // Step 1: Collect Name -> immediately ask Phone Number
+  if (chatStep === 'ask_name') {
+    leadName = trimmed;
+    pushBotReply(
+      [`Nice to meet you, ${leadName}! Please share your mobile number.`],
+      'ask_phone',
+      'Enter mobile number...'
+    );
+    return;
+  }
+
+  // Step 2: Collect Phone Number -> Confirm & Done
+  if (chatStep === 'ask_phone') {
+    const digits = trimmed.replace(/\D/g, '');
+    if (digits.length < 8) {
+      pushBotReply(['Please enter a valid 10-digit mobile number.'], 'ask_phone', 'Enter mobile number...');
+      return;
+    }
+    hasSubmittedEnquiry = true;
+    pushBotReply(
+      [`Thank you, ${leadName}! We have noted ${trimmed}. Our advisor will call you shortly.`],
+      'done',
+      'Ask Riya...'
+    );
+  }
+}
+
+function playChatChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    const now = ctx.currentTime;
+    const playNote = (freq, start, dur) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(0.08, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + dur);
+    };
+    playNote(880, now, 0.14);
+    playNote(1174.66, now + 0.1, 0.22);
+  } catch (_) {}
+}
+
+function openChatbot(withSound = true) {
   floatingDock.classList.add('is-hidden');
   botDrawer.classList.add('is-open');
   botDrawer.setAttribute('aria-hidden', 'false');
   renderChat();
-});
+  if (withSound) playChatChime();
+}
+
+botTrigger.addEventListener('click', () => openChatbot(true));
+
+// Auto-open chatbot smoothly after 3 seconds with gentle chime
+setTimeout(() => {
+  const anyModalOpen =
+    enquiryModal.classList.contains('is-open') ||
+    privacyModal.classList.contains('is-open') ||
+    zoomModal.classList.contains('is-open') ||
+    botDrawer.classList.contains('is-open');
+  if (!anyModalOpen) {
+    openChatbot(true);
+  }
+}, 3000);
 
 botCloseBtn.addEventListener('click', () => {
   botDrawer.classList.remove('is-open');
@@ -266,30 +338,12 @@ botCloseBtn.addEventListener('click', () => {
 });
 
 document.querySelectorAll('.chip-btn').forEach((btn) => {
-  btn.addEventListener('click', () => sendBotMessage(btn.getAttribute('data-chip')));
+  btn.addEventListener('click', () => handleUserInput(btn.getAttribute('data-chip'), true));
 });
 
 botForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  sendBotMessage(botInput.value);
+  const val = botInput.value;
   botInput.value = '';
-});
-
-botLeadForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  hasSubmittedEnquiry = true;
-  const name = botLeadName.value.trim();
-  const phone = botLeadPhone.value.trim();
-  if (!name || !phone) return;
-  chatHistory.push({ from: 'user', text: `${name} — ${phone}` });
-  botLeadForm.reset();
-  botLeadForm.classList.add('is-hidden-form');
-  isBotTyping = true;
-  renderChat();
-
-  setTimeout(() => {
-    isBotTyping = false;
-    chatHistory.push({ from: 'bot', text: `Thank you, ${name}! Our advisor will call ${phone} shortly.` });
-    renderChat();
-  }, 550);
+  handleUserInput(val, false);
 });
