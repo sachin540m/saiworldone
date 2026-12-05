@@ -391,8 +391,9 @@ function openChatbot(withSound = true) {
 
 botTrigger.addEventListener('click', () => openChatbot(true));
 
-// Auto-open chatbot smoothly after 3 seconds with gentle chime
+// Auto-open chatbot smoothly after 3 seconds on desktop only (keeps mobile hero unobstructed)
 setTimeout(() => {
+  if (window.innerWidth < 768) return;
   const anyModalOpen =
     enquiryModal.classList.contains('is-open') ||
     privacyModal.classList.contains('is-open') ||
