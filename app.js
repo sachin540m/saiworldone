@@ -221,6 +221,22 @@ zoomModal.addEventListener('click', (e) => {
   if (e.target === zoomModal) closeModal(zoomModal);
 });
 
+// Smooth FAQ Accordion
+document.querySelectorAll('.faq-q').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const willOpen = !item.classList.contains('is-open');
+    document.querySelectorAll('.faq-item.is-open').forEach((openItem) => {
+      openItem.classList.remove('is-open');
+      openItem.querySelector('.faq-q')?.setAttribute('aria-expanded', 'false');
+    });
+    if (willOpen) {
+      item.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
 // Simple Amenities Photo Grid
 document.getElementById('amenitiesGrid').innerHTML = AMENITIES_LIST.map(
   (a) => `
