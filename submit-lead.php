@@ -13,8 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// TODO: Replace with your real email address & domain sender on Hostinger
-$toEmail   = 'leads@example.com';
+// Lead destination email & domain sender on Hostinger
+$toEmail   = 'Jarnailssandhu13@gmail.com';
 $fromEmail = 'noreply@saiworldonenerul.com';
 
 $raw  = file_get_contents('php://input');
