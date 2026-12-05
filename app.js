@@ -16,15 +16,18 @@ const AMENITIES_LIST = [
   { title: 'High-Street Retail', image: './public/assets/renders-opt/high-street.webp' },
 ];
 
-// Hero Auto-Slider with Bottom Indicator Dots
-const heroSlideImgs = document.querySelectorAll('#heroSlides .hero-bg');
+// Hero Horizontal Auto-Slider with Bottom Indicator Dots
+const heroTrack = document.getElementById('heroTrack');
+const heroSlideImgs = document.querySelectorAll('#heroTrack .hero-bg');
 const heroDotsWrap = document.getElementById('heroDots');
 let heroSlideIdx = 0;
 let heroSlideTimer = null;
 
 function renderHeroSlide(idx) {
   heroSlideIdx = idx;
-  heroSlideImgs.forEach((img, i) => img.classList.toggle('active', i === idx));
+  if (heroTrack) {
+    heroTrack.style.transform = `translateX(-${idx * 100}%)`;
+  }
   heroDotsWrap.querySelectorAll('.hero-dot').forEach((dot, i) => dot.classList.toggle('active', i === idx));
 }
 
