@@ -356,8 +356,8 @@ a { color: inherit; text-decoration: none; }
 /* Overview */
 .overview-grid { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 900px) { .overview-grid { grid-template-columns: 1fr 1fr; gap: 44px; } }
-.overview-img-wrap { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
-.overview-img-wrap img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.overview-img-wrap { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--ivory); }
+.overview-img-wrap img { width: 100%; height: auto; max-height: 540px; object-fit: contain; display: block; margin: 0 auto; }
 .mini-stats { margin-top: 22px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 @media (min-width: 520px) { .mini-stats { grid-template-columns: repeat(4, 1fr); } }
 .mini-stats div { background: var(--ivory); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
