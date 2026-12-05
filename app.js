@@ -94,10 +94,24 @@ function triggerAutoPopup() {
 setTimeout(triggerAutoPopup, 10000);
 setTimeout(triggerAutoPopup, 45000);
 
-// Hero Lead Form
+function sendLeadToBackend(payload) {
+  return fetch('./submit-lead.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ project: 'Sai World One, Nerul', ...payload }),
+  })
+    .then((res) => res.json().catch(() => ({ ok: res.ok })))
+    .catch(() => ({ ok: false }));
+}
+
+// Cost Sheet Form (Footer Band)
 document.getElementById('heroLeadForm').addEventListener('submit', (e) => {
   e.preventDefault();
   hasSubmittedEnquiry = true;
+  const name = document.getElementById('heroName').value.trim();
+  const phone = document.getElementById('heroPhone').value.trim();
+  const interest = document.getElementById('heroConfig').value;
+  sendLeadToBackend({ name, phone, interest, source: 'Cost Sheet Form' });
   e.target.classList.add('hidden');
   document.getElementById('heroFormSuccess').classList.remove('hidden');
 });
@@ -107,7 +121,10 @@ enquiryForm.addEventListener('submit', (e) => {
   e.preventDefault();
   hasSubmittedEnquiry = true;
   const name = document.getElementById('enqName').value.trim();
+  const phone = document.getElementById('enqPhone').value.trim();
   const interest = document.getElementById('enqInterest').value;
+  const topic = enquiryHeading.textContent || 'Popup Enquiry';
+  sendLeadToBackend({ name, phone, interest: `${interest} (${topic})`, source: 'Popup Modal' });
   enquirySuccessText.textContent = `Thank you, ${name}. Our Sai World One advisor will contact you shortly for ${interest}.`;
   enquiryFormView.classList.add('hidden');
   enquirySuccessView.classList.remove('hidden');
@@ -196,6 +213,7 @@ const chatHistory = [{ from: 'bot', text: 'Hi! I am Riya. Select an option or as
 let isBotTyping = false;
 let chatStep = 'idle'; // 'idle' | 'ask_name' | 'ask_phone' | 'done'
 let leadName = '';
+let lastChatTopic = 'Chatbot Enquiry';
 
 function getAnswerForQuery(query) {
   const q = query.toLowerCase();
@@ -246,6 +264,7 @@ function handleUserInput(text, isChip = false) {
 
   // If user clicked a quick chip, give answer + immediately ask Name (if not yet collected)
   if (isChip || chatStep === 'idle' || chatStep === 'done') {
+    lastChatTopic = trimmed;
     const answer = getAnswerForQuery(trimmed);
     if (chatStep === 'done' || hasSubmittedEnquiry) {
       pushBotReply([answer], 'done', 'Ask Riya...');
@@ -274,6 +293,12 @@ function handleUserInput(text, isChip = false) {
       return;
     }
     hasSubmittedEnquiry = true;
+    sendLeadToBackend({
+      name: leadName,
+      phone: trimmed,
+      interest: lastChatTopic,
+      source: 'Riya Chatbot',
+    });
     pushBotReply(
       [`Thank you, ${leadName}! We have noted ${trimmed}. Our advisor will call you shortly.`],
       'done',
