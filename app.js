@@ -1,8 +1,8 @@
 const PRICING_ITEMS = [
-  { category: 'commercial', type: 'Office Spaces', area: '602 SqFt - 3642 SqFt', price: '₹ 1.50 Cr Onwards*' },
-  { category: 'residential', type: '2 BHK', area: '864 SqFt', price: '₹ 2.14 Cr Onwards*' },
-  { category: 'residential', type: '3 BHK', area: '1170 SqFt', price: '₹ 2.90 Cr Onwards*' },
-  { category: 'residential', type: '3 BHK', area: '1290 SqFt', price: '₹ 3.18 Cr Onwards*' },
+  { category: 'commercial', type: 'Office Spaces', area: '1210 SqFt (Saleable)', price: '₹ 1.57 Cr ++' },
+  { category: 'residential', type: '2 BHK', area: '1440 SqFt (Saleable)', price: '₹ 2.29 Cr ++' },
+  { category: 'residential', type: '3 BHK', area: '1950 SqFt (Saleable)', price: '₹ 3.06 Cr ++' },
+  { category: 'residential', type: '3 BHK', area: '2155 SqFt (Saleable)', price: '₹ 3.42 Cr ++' },
 ];
 
 const AMENITIES_LIST = [
@@ -268,7 +268,7 @@ function getAnswerForQuery(query) {
     return 'I would love to arrange a private site visit for you at Sai World One, Nerul!';
   }
   if (q.includes('2') || q.includes('3') || q.includes('bhk') || q.includes('price')) {
-    return '2 BHK (864 SqFt) starts at ₹ 2.14 Cr*, 3 BHK (1170–1290 SqFt) starts at ₹ 2.90 Cr*, & Offices start at ₹ 1.50 Cr*.';
+    return '2 BHK (1440 SqFt Saleable) starts at ₹ 2.29 Cr ++, 3 BHK (1950–2155 SqFt Saleable) starts at ₹ 3.06 Cr ++, & Offices (1210 SqFt) start at ₹ 1.57 Cr ++.';
   }
   if (q.includes('location') || q.includes('airport')) {
     return 'Opposite D.Y. Patil Stadium, Nerul East — 5 mins from Nerul Station & 15 mins from Navi Mumbai Airport.';
