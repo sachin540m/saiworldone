@@ -221,6 +221,101 @@ zoomModal.addEventListener('click', (e) => {
   if (e.target === zoomModal) closeModal(zoomModal);
 });
 
+// Location 5-Category Smooth Accordion
+const LOCATION_CATEGORIES = [
+  {
+    title: 'Connectivity',
+    items: [
+      ['Sion-Panvel Highway', '1 Min'],
+      ['Thane-Belapur Road', '1 Min'],
+      ['Kharghar Turbhe Link Road', '2 Mins'],
+      ['Juinagar Railway Station', '2 Mins'],
+      ['Vashi Bridge', '5 Mins'],
+      ['Navi Mumbai International Airport', '15 Mins'],
+      ['Atal Setu (MTHL)', '20 Mins'],
+      ['Eastern Freeway', '20 Mins'],
+    ],
+  },
+  {
+    title: 'Leisure & Entertainment',
+    items: [
+      ['D. Y. Patil Stadium', '2 Mins'],
+      ['Flamingo Lake', '5 Mins'],
+      ['Inorbit Mall', '7 Mins'],
+      ['IKEA', '8 Mins'],
+      ['Nexus Seawoods Mall', '10 Mins'],
+      ['Wonders Park', '10 Mins'],
+      ['Mini Seashore Ground', '12 Mins'],
+      ['Central Park & Golf Course', '16 Mins'],
+    ],
+  },
+  {
+    title: 'Healthcare',
+    items: [
+      ['D. Y. Patil Hospital', '5 Mins'],
+      ['Apollo Hospital', '8 Mins'],
+      ['MGM New Bombay Hospital', '12 Mins'],
+      ['Fortis Hospital, Vashi', '16 Mins'],
+      ['Reliance Hospital', '20 Mins'],
+    ],
+  },
+  {
+    title: '5-Star Hospitality',
+    items: [
+      ['Le Meridien', '2 Mins'],
+      ['Courtyard By Marriott', '2 Mins'],
+      ['Taj Vivanta', '4 Mins'],
+      ['Navi Mumbai Marriott Hotel', '4 Mins'],
+    ],
+  },
+  {
+    title: 'Schools & Colleges',
+    items: [
+      ['S.I.E.S. College', '5 Mins'],
+      ['D. Y. Patil University', '5 Mins'],
+      ['Apeejay School', '7 Mins'],
+      ['Ryan International School', '7 Mins'],
+      ['Western College', '10 Mins'],
+    ],
+  },
+];
+
+const locAccordion = document.getElementById('locAccordion');
+if (locAccordion) {
+  locAccordion.innerHTML = LOCATION_CATEGORIES.map(
+    (cat, idx) => `
+      <div class="loc-acc-item ${idx === 0 ? 'is-open' : ''}">
+        <button type="button" class="loc-acc-btn" aria-expanded="${idx === 0}">
+          <span>${cat.title}</span>
+          <svg class="loc-acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="loc-acc-panel">
+          <div class="loc-acc-inner">
+            <div class="loc-acc-list">
+              ${cat.items.map(([place, time]) => `<div class="loc-acc-row"><span>${place}</span><strong>${time}</strong></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  ).join('');
+
+  locAccordion.querySelectorAll('.loc-acc-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.loc-acc-item');
+      const willOpen = !item.classList.contains('is-open');
+      locAccordion.querySelectorAll('.loc-acc-item.is-open').forEach((openItem) => {
+        openItem.classList.remove('is-open');
+        openItem.querySelector('.loc-acc-btn')?.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+}
+
 // Smooth FAQ Accordion
 document.querySelectorAll('.faq-q').forEach((btn) => {
   btn.addEventListener('click', () => {
