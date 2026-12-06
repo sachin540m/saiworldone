@@ -321,8 +321,37 @@
         </div>
       </section>
 
+      <!-- 5.5. Project Video Walkthrough (Plays Only On Click) -->
+      <section id="walkthrough" class="section-ivory">
+        <div class="container">
+          <div class="section-head-center">
+            <p class="kicker">Project Film</p>
+            <h2 class="section-title">Experience Sai World One, Nerul</h2>
+          </div>
+
+          <div class="video-frame-wrap">
+            <video
+              id="projectVideo"
+              class="project-video"
+              controls
+              preload="metadata"
+              playsinline
+              poster="./public/assets/renders-opt/dy-patil-entire.webp"
+            >
+              <source src="./public/assets/videos/swo-walkthrough.mp4" type="video/mp4" />
+            </video>
+            <button type="button" id="videoPlayOverlay" class="video-play-overlay" aria-label="Play Project Video">
+              <span class="video-play-circle">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <span class="video-play-label">Watch Project Film</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- 6. Simple Location & Connectivity -->
-      <section id="location" class="section-ivory">
+      <section id="location" class="section-white">
         <div class="container">
           <div class="section-head-center">
             <p class="kicker">Location &amp; Connectivity</p>
@@ -364,7 +393,7 @@
       </section>
 
       <!-- 6.8. SEO Frequently Asked Questions -->
-      <section id="faqs" class="section-white">
+      <section id="faqs" class="section-ivory">
         <div class="container">
           <div class="section-head-center">
             <p class="kicker">FAQs</p>
@@ -431,7 +460,7 @@
       </section>
 
       <!-- 7. Clean Cost Sheet Enquiry Band (After FAQs) -->
-      <section class="section-ivory">
+      <section class="section-white">
         <div class="container">
           <div class="costsheet-band">
             <div class="costsheet-copy">

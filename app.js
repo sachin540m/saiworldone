@@ -332,6 +332,23 @@ document.querySelectorAll('.faq-q').forEach((btn) => {
   });
 });
 
+// Project Video (Plays Only When User Clicks Play)
+const projectVideo = document.getElementById('projectVideo');
+const videoPlayOverlay = document.getElementById('videoPlayOverlay');
+if (projectVideo && videoPlayOverlay) {
+  videoPlayOverlay.addEventListener('click', () => {
+    videoPlayOverlay.classList.add('is-hidden');
+    projectVideo.play();
+  });
+  projectVideo.addEventListener('play', () => videoPlayOverlay.classList.add('is-hidden'));
+  projectVideo.addEventListener('pause', () => {
+    if (projectVideo.currentTime === 0 || projectVideo.ended) {
+      videoPlayOverlay.classList.remove('is-hidden');
+    }
+  });
+  projectVideo.addEventListener('ended', () => videoPlayOverlay.classList.remove('is-hidden'));
+}
+
 // Simple Amenities Photo Grid
 document.getElementById('amenitiesGrid').innerHTML = AMENITIES_LIST.map(
   (a) => `
