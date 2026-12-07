@@ -332,16 +332,11 @@
           </div>
 
           <div class="video-frame-wrap">
-            <video
-              id="projectVideo"
-              class="project-video"
-              controls
-              preload="metadata"
-              playsinline
-              poster="./public/assets/renders-opt/dy-patil-entire.webp"
-            >
-              <source src="./public/assets/videos/swo-walkthrough.mp4" type="video/mp4" />
-            </video>
+            <img
+              src="./public/assets/renders-opt/dy-patil-entire.webp"
+              alt="Sai World One Walkthrough Preview"
+              class="video-poster-img"
+            />
             <button type="button" id="videoPlayOverlay" class="video-play-overlay" aria-label="Play Project Video">
               <span class="video-play-circle">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -531,6 +526,16 @@
         </div>
       </div>
     </footer>
+
+    <!-- Full-Window Video Lightbox Modal -->
+    <div id="videoModal" class="modal-backdrop video-modal-backdrop" aria-hidden="true">
+      <button type="button" id="closeVideoBtn" class="lightbox-close" aria-label="Close Video">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <video id="projectVideo" class="video-modal-player" controls playsinline preload="none">
+        <source src="./public/assets/videos/swo-walkthrough.mp4" type="video/mp4" />
+      </video>
+    </div>
 
     <!-- Lightbox for Floor Plan Zoom -->
     <div id="zoomModal" class="modal-backdrop" aria-hidden="true">

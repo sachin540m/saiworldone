@@ -115,6 +115,7 @@ function triggerAutoPopup() {
     enquiryModal.classList.contains('is-open') ||
     privacyModal.classList.contains('is-open') ||
     zoomModal.classList.contains('is-open') ||
+    (videoModal && videoModal.classList.contains('is-open')) ||
     botDrawer.classList.contains('is-open')
   ) {
     return;
@@ -332,21 +333,28 @@ document.querySelectorAll('.faq-q').forEach((btn) => {
   });
 });
 
-// Project Video (Plays Only When User Clicks Play)
+// Full-Window Video Lightbox (Plays Only When User Clicks Play — Uncropped on Mobile & Desktop)
+const videoModal = document.getElementById('videoModal');
 const projectVideo = document.getElementById('projectVideo');
 const videoPlayOverlay = document.getElementById('videoPlayOverlay');
-if (projectVideo && videoPlayOverlay) {
+const closeVideoBtn = document.getElementById('closeVideoBtn');
+
+function closeProjectVideo() {
+  if (!videoModal || !projectVideo) return;
+  projectVideo.pause();
+  closeModal(videoModal);
+}
+
+if (videoPlayOverlay && videoModal && projectVideo) {
   videoPlayOverlay.addEventListener('click', () => {
-    videoPlayOverlay.classList.add('is-hidden');
-    projectVideo.play();
+    openModal(videoModal);
+    projectVideo.currentTime = 0;
+    projectVideo.play().catch(() => {});
   });
-  projectVideo.addEventListener('play', () => videoPlayOverlay.classList.add('is-hidden'));
-  projectVideo.addEventListener('pause', () => {
-    if (projectVideo.currentTime === 0 || projectVideo.ended) {
-      videoPlayOverlay.classList.remove('is-hidden');
-    }
+  closeVideoBtn.addEventListener('click', closeProjectVideo);
+  videoModal.addEventListener('click', (e) => {
+    if (e.target === videoModal) closeProjectVideo();
   });
-  projectVideo.addEventListener('ended', () => videoPlayOverlay.classList.remove('is-hidden'));
 }
 
 // Simple Amenities Photo Grid
