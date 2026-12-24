@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://sachin540m.github.io/saiworldone/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://paradisesaiworldone.in/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://paradisesaiworldone.in/public/assets/renders-opt/dy-patil-entire.webp</image:loc>
+      <image:title>Paradise Sai World One Nerul Opposite DY Patil Stadium</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://paradisesaiworldone.in/public/assets/renders-opt/hero-desk-2.webp</image:loc>
+      <image:title>World One Business Park and Altara Velora Towers Nerul</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://paradisesaiworldone.in/public/assets/renders-opt/infinity-pool.webp</image:loc>
+      <image:title>Infinity Swimming Pool at Sai World One Nerul</image:title>
+    </image:image>
   </url>
 </urlset>

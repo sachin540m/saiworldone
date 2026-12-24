@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Lead destination email & domain sender on Hostinger
 $toEmail   = 'Jarnailssandhu13@gmail.com';
-$fromEmail = 'noreply@saiworldonenerul.com';
+$fromEmail = 'noreply@paradisesaiworldone.in';
 
 $raw  = file_get_contents('php://input');
 $data = json_decode($raw, true);

@@ -17,4 +17,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://sachin540m.github.io/saiworldone/sitemap.xml
+Sitemap: https://paradisesaiworldone.in/sitemap.xml
